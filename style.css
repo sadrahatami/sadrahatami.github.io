@@ -622,6 +622,57 @@ html[dir="ltr"] .cl { transform-origin: left center; }
   .hero-inner { justify-content: flex-end; }
 }
 
+/* ============================================================
+   اصلاح چیدمان: لودینگ سنتر، نام‌های هدر (زیر تصویر / روی تصویر)
+   ============================================================ */
+#preloader {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+}
+html.loaded #preloader.done { display: flex; }
+.pl-logo { line-height: 1; }
+.pl-meta {
+  left: 50%; right: auto; inset-inline-start: auto;
+  transform: translateX(-50%);
+  justify-content: center;
+}
+
+/* نام کمرنگ: زیر تصویر هدر */
+.hero-sign {
+  top: auto; bottom: clamp(52px, 9vh, 92px);
+  left: 50%; right: auto; inset-inline-start: 50%; inset-inline-end: auto;
+  transform: translateX(-50%);
+  z-index: 3;
+  font-size: clamp(1.05rem, 3.2vw, 2rem);
+  letter-spacing: 0.02em;
+  color: rgba(242, 242, 239, 0.3);
+  text-align: center;
+}
+
+/* نام اصلی: روی تصویر هدر */
+html[lang] .hero-name {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: clamp(118px, 27vh, 330px);
+  padding-inline: clamp(18px, 4vw, 56px);
+  text-align: center;
+  font-family: var(--serif); font-style: italic; font-weight: 700;
+  font-size: clamp(2.4rem, 10vw, 9rem);
+  letter-spacing: -0.03em; line-height: 1;
+  margin-bottom: 0;
+}
+@media (max-width: 560px) {
+  .hero-inner { justify-content: flex-start; padding-top: calc(var(--header-h) + 22px); }
+  .hero-intro { position: static; margin-top: 5vh; max-width: none; font-size: 0.86rem; }
+  .hero-pill { position: static; align-self: flex-start; margin-top: 14px; }
+  html[lang] .hero-name {
+    bottom: auto; top: 50%;
+    font-size: clamp(1.9rem, 10.5vw, 3.2rem);
+  }
+  .hero-sign { bottom: clamp(88px, 11vh, 116px); }
+}
+
 /* ---------- کاهش انیمیشن ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
