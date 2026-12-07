@@ -293,14 +293,24 @@
       return pts;
     }
 
+    let heroHidden = false;
     function render(now) {
       if (!gl || !built) return;
-      if (state.exit >= 1 && state.asm >= 1) return; // هیرو رد شده
       if (state.asmStart > 0) state.asm = easeOut(clamp((now - state.asmStart) / 2600, 0, 1));
       if (reduced) state.asm = 1;
       state.exit = clamp(scrollY / (state.vh * 0.95), 0, 1);
       state.mx = lerp(state.mx, state.tmx, 0.06);
       state.my = lerp(state.my, state.tmy, 0.06);
+      if (state.exit >= 1 && state.asm >= 1) {
+        if (!heroHidden) {
+          gl.viewport(0, 0, canvas.width, canvas.height);
+          gl.clearColor(0, 0, 0, 0);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+          heroHidden = true;
+        }
+        return;
+      }
+      heroHidden = false;
 
       const W = canvas.width, H = canvas.height;
       const dpr = Math.min(devicePixelRatio || 1, 2);
