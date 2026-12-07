@@ -31,7 +31,7 @@
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
   <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
@@ -115,9 +115,6 @@
     </div>
   </div>
 
-  <!-- امضای انگلیسی پشت پرتره (زیر بوم ذره‌ها) -->
-  <div class="hero-sign" dir="ltr" aria-hidden="true">Sadra Hatami</div>
-
   <!-- بوم پرتره ذره‌ای (فیکس پشت هیرو) -->
   <canvas id="portrait" aria-hidden="true"></canvas>
 
@@ -137,9 +134,14 @@
       <a href="#services" data-i="nav.services">خدمات</a><span class="sep" aria-hidden="true" data-i="ui.sep">،</span>
       <a href="#works" data-i="nav.works">نمونه‌کارها</a><span class="sep" aria-hidden="true" data-i="ui.sep">،</span>
       <a href="#contact" data-i="nav.contact">تماس</a>
-      <button id="langBtn" aria-label="تغییر زبان">EN</button>
-      <button id="menuBtn" aria-controls="menuOverlay" aria-expanded="false" data-i="ui.menu">منو</button>
     </nav>
+    <div class="h-actions">
+      <button id="langBtn" class="lang-btn" type="button" aria-label="تغییر زبان">EN</button>
+      <button id="menuBtn" type="button" aria-controls="menuOverlay" aria-expanded="false">
+        <span class="menu-ico" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="sr-only" data-i="ui.menu">منو</span>
+      </button>
+    </div>
   </header>
 
   <!-- منوی تمام‌صفحه -->
@@ -165,7 +167,7 @@
     <section id="home" class="hero">
       <div class="hero-inner">
         <p class="hero-intro" data-i="hero.intro">خدمات این مجموعه از اسمبل سیستم و عیب‌یابی سخت‌افزار تا طراحی وب‌سایت و کاربردهای هوش مصنوعی را در بر می‌گیرد؛ با سرعت، دقت و قیمت‌گذاری منصفانه. <strong>برای مشاهدهٔ ادامه، صفحه را به پایین اسکرول کنید.</strong></p>
-        <a href="#ch-hardware" class="hero-pill"><span data-i="hero.cta">آغاز مسیر</span> <span class="pill-ic" aria-hidden="true">↓</span></a>
+        <a href="#ch-hardware" class="hero-pill"><span class="pill-ic" aria-hidden="true">↓</span><span class="sr-only" data-i="hero.cta">آغاز مسیر</span></a>
         <h1 class="hero-name" dir="ltr" data-i="hero.name">Sadra Hatami</h1>
       </div>
     </section>
@@ -564,6 +566,6 @@
   </noscript>
 
   <script src="i18n.js?v=6" defer></script>
-  <script src="main.js?v=6" defer></script>
+  <script src="main.js?v=7" defer></script>
 </body>
 </html>

@@ -670,6 +670,7 @@
   /* خروج هیرو */
   const heroName = $(".hero-name"), heroIntro = $(".hero-intro"), heroPill = $(".hero-pill");
   const heroSign = $(".hero-sign");
+  const setSign = (v) => { if (heroSign) heroSign.style.opacity = v; };
   let lastExit = -1;
   function tickHero() {
     const e = clamp(scrollY / (state.vh * 0.95), 0, 1);
@@ -679,7 +680,7 @@
       heroName.style.opacity = "0";
       heroIntro.style.opacity = "0";
       heroPill.style.opacity = "0";
-      heroSign.style.opacity = "0";
+      setSign("0");
       canvas.style.opacity = "0";
       return;
     }
@@ -688,7 +689,7 @@
     const io2 = String(clamp(1 - e * 2.4, 0, 1));
     heroIntro.style.opacity = io2;
     heroPill.style.opacity = io2;
-    heroSign.style.opacity = String(clamp(1 - e * 1.5, 0, 1));
+    setSign(String(clamp(1 - e * 1.5, 0, 1)));
     canvas.style.opacity = String(clamp(1 - e * 1.25, 0, 1));
   }
   canvas.style.opacity = "1";
