@@ -315,10 +315,21 @@
       const W = canvas.width, H = canvas.height;
       const dpr = Math.min(devicePixelRatio || 1, 2);
       const ar = cols / rows;
+      /* پرتره با توجه به جهت زبان کنارِ متن می‌نشیند (فارسی: چپ، انگلیسی: راست)
+         تا نوشتهٔ هیرو روی نقطه‌های صورت نیفتد. */
+      const rtl = (document.documentElement.dir || "rtl").toLowerCase() !== "ltr";
+      const wide = innerWidth > 860;
       let pw = Math.min(W * 0.62, H * 0.86 * ar);
-      if (isMobile()) pw = W * 0.92;
+      let cx = W / 2;
+      if (isMobile()) {
+        /* موبایل: پرتره کمی کوچک‌تر و بالاتر تا متن پایین روی صورت نیفتد */
+        pw = W * 0.86;
+      } else if (wide) {
+        pw = Math.min(W * 0.56, H * 0.9 * ar);
+        cx = W * (rtl ? 0.325 : 0.675);
+      }
       const ph = pw / ar;
-      const ox = (W - pw) / 2, oy = (H - ph) * 0.44;
+      const ox = cx - pw / 2, oy = (H - ph) * (isMobile() ? 0.3 : 0.44);
 
       gl.viewport(0, 0, W, H);
       gl.clearColor(0, 0, 0, 0);
